@@ -6,4 +6,5 @@
 	url = https://github.com/mrhakimov/vibe-code-security-audit.git
 [submodule "vendor/bradfrost-skills"]
 	path = vendor/bradfrost-skills
-	url = https://github.com/bradfrost/skills.git
+	url = https://github.com/hellatan/skills.git
+	branch = fix/scheduled-task-automation
