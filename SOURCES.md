@@ -6,7 +6,7 @@ local changes belong upstream or in a wrapper under `skills/`.
 | Skill(s) | Upstream | Pinned at (upstream commit date) | Update by | License |
 |---|---|---|---|---|
 | `vibe-code-security-audit` | `github.com/mrhakimov/vibe-code-security-audit` (submodule, https) | `c99d6f7` (2026-04-03) | `git -C vendor/vibe-code-security-audit pull`, then `git add` the gitlink | not stated upstream |
-| `limits-*` (5 skills, `skills/mental-health/`) | `github.com/bradfrost/skills` (**public** as of 2026-09-01; submodule) | `be273c2` (2026-09-10) | `git -C vendor/bradfrost-skills pull`, then `git add` the gitlink | not stated upstream |
+| `limits-*` (5 skills, `skills/mental-health/`) | `github.com/bradfrost/skills` (**public** as of 2026-09-01; submodule). **Temporarily tracks the fork `hellatan/skills`, branch `fix/scheduled-task-automation`** (upstream `1b757ff` + seven commits letting Claude scheduled tasks through the quiet-hours / session / energy gates), until that change is merged upstream; then point the URL back at `bradfrost/skills`. The fork carries nothing else. | `6930684` (2026-12-20) | `git submodule sync -- vendor/bradfrost-skills` once in an existing checkout, then `git submodule update --remote vendor/bradfrost-skills` (follows the `branch =` in `.gitmodules`), then `git add` the gitlink | not stated upstream |
 | `find-skills` | unknown — references https://skills.sh/, likely `vercel-labs/agent-skills` | copied into `~/.claude/skills` 2026-07-23 | none (re-fetch from skills.sh) — still plain files | not stated |
 | `i-have-adhd` | `github.com/ayghri/i-have-adhd` (submodule, https; was a zero-commit fork under `hellatan` until 2026-09-19) | `cbe69fb` | `git submodule sync -- vendor/i-have-adhd` once in an existing checkout, then `git -C vendor/i-have-adhd pull` and `git add` the gitlink | MIT (declared in frontmatter) |
 
@@ -18,7 +18,7 @@ alone can't be fetched. Vendored sources are committed two ways:
 
 - **Submodules** (their own upstream repos, https URLs so cloud clones need no SSH
   key): `vendor/bradfrost-skills` (→ `bradfrost/skills`, converted 2026-09-01 once
-  it went public), `vendor/i-have-adhd`, `vendor/vibe-code-security-audit`. Clone
+  it went public; temporarily the fork `hellatan/skills`, see the table), `vendor/i-have-adhd`, `vendor/vibe-code-security-audit`. Clone
   with `git clone --recurse-submodules`, or `git submodule update --init` after.
 - **Plain files** (no standalone repo yet): `vendor/find-skills` (no known repo).
   Convert to a submodule if/when it becomes a standalone reachable repo.
@@ -54,7 +54,7 @@ review over direct commits here; that's the whole reason it's not just
 - **`i-have-adhd` is `disable-model-invocation: true`** — user-invocable only
   (`/i-have-adhd`), so it never appears in the model's auto-discovered skill list.
 - **The `limits-*` skills carry executable payloads** (`hooks/quiet-hours.sh`,
-  `hooks/sessions-gate.sh`, `bin/ai-limits`). Symlinking a skill does not run
+  `hooks/sessions-gate.sh`, `hooks/energy-gate.sh`, `hooks/endings-context.sh`, `bin/ai-limits`). Symlinking a skill does not run
   them; `limits-setup` wires them into `settings.json` only if you run it.
 - **`limits-endings` is an always-on skill** ("Use always, in every session").
   It reshapes every response in every session. Install deliberately.
@@ -69,9 +69,7 @@ review over direct commits here; that's the whole reason it's not just
   current, 1 = stale, **2 = trouble** — usually `limits-setup` was never run and
   the copy doesn't exist. Don't read 2 as 1.)
 - **Upstream carries more skills than this collection symlinks.** As of
-  `be273c2`, `bradfrost/skills` also ships `ds-adoption-plan`, `ds-ascii`,
-  `ds-inspection`, `product-inspection`, `vibe-killer`, and
-  `setup-brad-frost-skills`. Only the five `limits-*` are symlinked into
+  `1b757ff`, `bradfrost/skills` also ships `ds-adoption-plan`, `ds-ai-rails`, `ds-ascii`, `ds-inspection`, `ds-token-architecture`, `product-inspection`, `product-to-storybook`, `setup-brad-frost-skills`, `storybook-to-product`, `vibe-killer`. Only the five `limits-*` are symlinked into
   `skills/` — deliberate, not drift. To add one, symlink its **real** upstream
   path — most sit under a group dir (`design-systems/`, `mental-health/`,
   `product-design/`) but `setup-brad-frost-skills` is at `skills/` directly:
